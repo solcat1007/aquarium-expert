@@ -4,6 +4,8 @@
 
 **SOLCAT 专家系统矩阵成员** · 统一推理内核 v2.1 · 纯前端零依赖 · 双击即用
 
+> 项目独特基因与保护边界见 [PROJECT_DNA.md](PROJECT_DNA.md)（自主开发前必读）。
+
 ⚠ 本系统仅供水族饲养科普演示，诊断结论为通用参考，具体以实际水质检测与鱼只状态为准。
 
 ## 功能
@@ -88,6 +90,17 @@ python3 -c "import re;h=open('index.html',encoding='utf-8').read();s=re.findall(
 node --check /tmp/i.js
 python3 -m py_compile kb.py cli.py
 ```
+
+## 验收基线（2026-12-05）
+
+| 门禁 | 结果 | 证据 |
+| :--- | :--- | :--- |
+| `engine.js` 与共享内核一致 | 通过 | 本仓库与 `eshared/expert-engine.js` 的 md5 均为 `ae204bb4c610a4d6d6c82f3b742c7f1c`；全矩阵 27 仓库 git blob SHA 一致 |
+| 案例资料库 | 通过 | `cases.json` total=3,600 / cases=3,600 / 派生规则 21 |
+| 规则 CF 范围 | 通过 | `kb.json` 22 条规则 CF 0.84–0.99（含隐藏规则） |
+| 运行时推理 | 通过 | Playwright 实测「载入示例 → 开始推理」输出结论 94.0% 置信度 + 候选结论 + 建议 + 推理轨迹；案例库卡片/详情/搜索/翻页正常，零 pageerror |
+| Python CLI | 通过 | `python3 cli.py --demo` 输出结论与 11 步推理轨迹 |
+| 静态自检 | 通过 | `node --check`（engine.js / cases-view.js / 内联脚本）、`python3 -m py_compile kb.py cli.py` |
 
 ---
 
